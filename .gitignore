@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+.env
+venv/
+.venv/
+gen-lang-client-0327505920-bc5f4ea77f34.json
+
+# Output directories
+output/
+logs/
+temp/
+
+# IDE
+.vscode/
+.idea/
+
+# Manim cache
+media/

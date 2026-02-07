@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Generator</title>
+    <meta name="description" content="Generate educational videos from code files using AI">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎬</span>
+                <h1>AI Video Generator</h1>
+            </div>
+            <p class="tagline">Transform your code into animated explanations</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section glass-card">
+                <h2>Upload Files</h2>
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-content">
+                        <span class="dropzone-icon">📁</span>
+                        <p>Drag & drop files here</p>
+                        <span class="dropzone-hint">or click to browse</span>
+                    </div>
+                    <input type="file" id="file-input" multiple
+                        accept=".py,.js,.ts,.java,.cpp,.c,.go,.rs,.rb,.php,.cs,.swift,.kt,.md,.json,.yaml,.yml,.xml,.html,.css,.txt,.pdf,.png,.jpg,.jpeg,.gif,.webp,.bmp">
+                </div>
+                <div class="file-list" id="file-list"></div>
+            </section>
+
+            <!-- Configuration Section -->
+            <section class="config-section glass-card">
+                <h2>Configuration</h2>
+                <div class="config-grid">
+                    <div class="config-item">
+                        <label for="voice-select">Voice</label>
+                        <select id="voice-select">
+                            <optgroup label="Male Voices">
+                                <option value="Charon" selected>Charon - Smooth, Rich (Narrator)</option>
+                                <option value="Alnilam">Alnilam - Energetic, Exciting</option>
+                                <option value="Iapetus">Iapetus - Friendly, Casual</option>
+                                <option value="Achird">Achird - Youthful, Inquisitive</option>
+                                <option value="Algenib">Algenib - Warm, Confident</option>
+                                <option value="Fenrir">Fenrir - Strong, Bold</option>
+                                <option value="Puck">Puck - Playful, Light</option>
+                            </optgroup>
+                            <optgroup label="Female Voices">
+                                <option value="Kore">Kore - Energetic, Youthful</option>
+                                <option value="Aoede">Aoede - Clear, Conversational</option>
+                                <option value="Callirrhoe">Callirrhoe - Professional, Confident</option>
+                                <option value="Laomedeia">Laomedeia - Engaging, Curious</option>
+                                <option value="Zephyr">Zephyr - Airy, Light</option>
+                                <option value="Achernar">Achernar - Clear, Mid-range</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="config-item">
+                        <label for="voice-style">Narration Style</label>
+                        <select id="voice-style">
+                            <option value="educational" selected>Educational - Clear & Engaging</option>
+                            <option value="excited">Excited - Energetic & Enthusiastic</option>
+                            <option value="calm">Calm - Relaxed & Soothing</option>
+                            <option value="professional">Professional - Formal & Authoritative</option>
+                            <option value="storytelling">Storytelling - Dramatic & Expressive</option>
+                        </select>
+                    </div>
+                    <div class="config-item">
+                        <label>Detail Level</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="detail" value="low"> Low
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="detail" value="medium" checked> Medium
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="detail" value="high"> High
+                            </label>
+                        </div>
+                    </div>
+                    <div class="config-item">
+                        <label for="max-duration">Max Duration</label>
+                        <div class="slider-container">
+                            <input type="range" id="max-duration" min="60" max="600" step="30" value="180">
+                            <span id="duration-value">3:00</span>
+                        </div>
+                    </div>
+                    <div class="config-item">
+                        <label for="native-analysis">
+                            Native File Analysis
+                            <span class="hint">(Send PDFs & images directly to AI)</span>
+                        </label>
+                        <div class="toggle-container">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="native-analysis" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label" id="native-analysis-label">ON - AI sees visuals</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generate Button -->
+            <button class="generate-btn" id="generate-btn" disabled>
+                <span class="btn-icon">✨</span>
+                Generate Video
+            </button>
+
+            <!-- Progress Section -->
+            <section class="progress-section glass-card" id="progress-section" style="display: none;">
+                <h2>Generation Progress</h2>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Initializing...</p>
+                <div class="progress-stages" id="progress-stages">
+                    <div class="stage" data-stage="analyzing">📊 Analyzing</div>
+                    <div class="stage" data-stage="generating_script">📝 Script</div>
+                    <div class="stage" data-stage="generating_audio">🔊 Audio</div>
+                    <div class="stage" data-stage="generating_manim">🎨 Animation</div>
+                    <div class="stage" data-stage="rendering">🎬 Rendering</div>
+                    <div class="stage" data-stage="composing">✂️ Composing</div>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section class="result-section glass-card" id="result-section" style="display: none;">
+                <h2>Your Video</h2>
+                <div class="video-container">
+                    <video id="video-player" controls>
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+                <div class="result-actions">
+                    <button class="download-btn" id="download-btn">
+                        <span>⬇️</span> Download Video
+                    </button>
+                    <button class="new-btn" id="new-btn">
+                        <span>🔄</span> Create Another
+                    </button>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section glass-card" id="error-section" style="display: none;">
+                <h2>❌ Error</h2>
+                <p id="error-message"></p>
+                <button class="retry-btn" id="retry-btn">Try Again</button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Gemini AI, Manim & Google TTS</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
